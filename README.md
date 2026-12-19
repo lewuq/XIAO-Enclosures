@@ -24,9 +24,9 @@
 
 <img src="pendants/Snap-MG24-Sense/preview.png" width="49%" alt="Snap case"><img src="pendants/Snap-MG24-Sense/bottom.png" width="49%" alt="Snap underside">
 
-两版外轮廓相同。每个 3MF 只含 **底座 + 上盖**。按键和内侧推柱连着上盖一次打印成型，U 形缝让弹片弯曲。按圆环处即可触发开关。S3 Sense 只留镜头窗和拾音孔。
+两版外轮廓相同。每个 3MF 只含 **底座 + 上盖**。按键和内侧推柱连着上盖一次打印成型，U 形缝让弹片弯曲。按圆环处即可触发开关。S3 Sense 的两枚按键分列镜头窗两侧。
 
-Both versions share the same outline. Each plate contains **one base and one lid**. The flexures and plungers print with the lid. Press the ring at the free end. S3 Sense has a camera window and mic grille with no keys.
+Both versions share the same outline. Each plate contains **one base and one lid**. The flexures and plungers print with the lid. Press the ring at the free end. S3 Sense has two keys flanking the camera window.
 
 ## 🧭 选板与下载 · Pick your board
 
@@ -41,7 +41,7 @@ Select a board for its render. STEP shows the assembly. The 3MF contains individ
 | [ESP32C6](models/ESP32C6/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32C6/ESP32C6.step) · [3MF](models/ESP32C6/ESP32C6.3mf) | [👁](pendants/Snap-ESP32C6/preview.png) [STEP](pendants/Snap-ESP32C6/Snap-ESP32C6.step) · [3MF](pendants/Snap-ESP32C6/Snap-ESP32C6.3mf) |
 | [ESP32S3](models/ESP32S3/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32S3/ESP32S3.step) · [3MF](models/ESP32S3/ESP32S3.3mf) | [👁](pendants/Snap-ESP32S3/preview.png) [STEP](pendants/Snap-ESP32S3/Snap-ESP32S3.step) · [3MF](pendants/Snap-ESP32S3/Snap-ESP32S3.3mf) |
 | [ESP32S3-Plus](models/ESP32S3-Plus/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32S3-Plus/ESP32S3-Plus.step) · [3MF](models/ESP32S3-Plus/ESP32S3-Plus.3mf) | [👁](pendants/Snap-ESP32S3-Plus/preview.png) [STEP](pendants/Snap-ESP32S3-Plus/Snap-ESP32S3-Plus.step) · [3MF](pendants/Snap-ESP32S3-Plus/Snap-ESP32S3-Plus.3mf) |
-| [ESP32S3-Sense](models/ESP32S3-Sense/preview.png) | 0 | 📷 + 🎙️ | [STEP](models/ESP32S3-Sense/ESP32S3-Sense.step) · [3MF](models/ESP32S3-Sense/ESP32S3-Sense.3mf) | [👁](pendants/Snap-ESP32S3-Sense/preview.png) [STEP](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.step) · [3MF](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.3mf) |
+| [ESP32S3-Sense](models/ESP32S3-Sense/preview.png) | 2 | 📷 + 🎙️ | [STEP](models/ESP32S3-Sense/ESP32S3-Sense.step) · [3MF](models/ESP32S3-Sense/ESP32S3-Sense.3mf) | [👁](pendants/Snap-ESP32S3-Sense/preview.png) [STEP](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.step) · [3MF](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.3mf) |
 | [MG24](models/MG24/preview.png) | 1 | 弹键 / Flex | [STEP](models/MG24/MG24.step) · [3MF](models/MG24/MG24.3mf) | [👁](pendants/Snap-MG24/preview.png) [STEP](pendants/Snap-MG24/Snap-MG24.step) · [3MF](pendants/Snap-MG24/Snap-MG24.3mf) |
 | [MG24-Sense](models/MG24-Sense/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/MG24-Sense/MG24-Sense.step) · [3MF](models/MG24-Sense/MG24-Sense.3mf) | [👁](pendants/Snap-MG24-Sense/preview.png) [STEP](pendants/Snap-MG24-Sense/Snap-MG24-Sense.step) · [3MF](pendants/Snap-MG24-Sense/Snap-MG24-Sense.3mf) |
 | [nRF52840](models/nRF52840/preview.png) | 1 | 弹键 / Flex | [STEP](models/nRF52840/nRF52840.step) · [3MF](models/nRF52840/nRF52840.3mf) | [👁](pendants/Snap-nRF52840/preview.png) [STEP](pendants/Snap-nRF52840/Snap-nRF52840.step) · [3MF](pendants/Snap-nRF52840/Snap-nRF52840.3mf) |
@@ -60,10 +60,28 @@ Select a board for its render. STEP shows the assembly. The 3MF contains individ
 
 ## 📷 ESP32S3 Sense
 
-<img src="models/ESP32S3-Sense/preview.png" width="540" alt="Camera opening and microphone grille">
+![S3 Sense · M2 and Snap assembly](exploded-s3.png)
 
-此款不装键帽。镜头位置按 Seeed 整板 3D 模型设计，位于 USB 一侧。镜头窗与蜂窝孔独立，安装前请确认镜头居中、排线没有被压住。  
-This version omits the keys and places the camera on the USB side per the Seeed board assembly. Check lens alignment and ribbon clearance before tightening the lid.
+<img src="models/ESP32S3-Sense/preview.png" width="49%" alt="S3 Sense M2"><img src="pendants/Snap-ESP32S3-Sense/preview.png" width="49%" alt="S3 Sense Snap">
+
+**15.2 mm** 高的上盖与底座组合采用 **11.2 × 11.2 mm** 镜头窗。参考板模型与顶盖内表面的最小间隙约为 1.6 mm。  
+Both cases are **15.2 mm** tall with an **11.2 × 11.2 mm** lens window. The reference assembly clears the inner roof by about 1.6 mm.
+
+[🔩 M2 底面 / Bottom](models/ESP32S3-Sense/bottom.png) · [🧵 Snap 底面 / Bottom](pendants/Snap-ESP32S3-Sense/bottom.png)
+
+**双键装配 / Fitting the two keys**
+
+两枚偏置推杆分别触发 BOOT 和 RESET。参考板上，推杆与开关静态间隙约 0.18 mm。前述 1.6 mm 是相机组件到顶板的间隙，不代表按键周围的余量。
+
+1. 先将板卡和上盖配合，再装底座。俯视板卡，USB 朝右，偏置的镜头中心略靠上。
+2. 将上盖向上侧长边偏移约 1.3 mm，让该边低约 13°。先让这侧推杆从相机排线外缘绕过，再平移回中，边轻放边回正。
+3. 确认两根推杆都对准开关、排线自由、按键回弹后再锁紧。**切勿垂直硬压。** 以上数值来自参考模型，若遇阻力请退回检查。
+
+The offset plungers operate BOOT and RESET with about 0.18 mm nominal switch clearance. The 1.6 mm roof clearance applies to the camera assembly only.
+
+1. Fit the lid to the board before attaching the base. Viewed from above with USB to the right, the lens center sits slightly above the centerline.
+2. Shift the lid about 1.3 mm toward the upper long edge and tilt that edge down about 13°. Guide that plunger past the ribbon edge, slide back to center and gradually level the lid while lowering it.
+3. Check both switches, ribbon clearance and spring return before fastening. **Do not press straight down.** These are reference-model estimates. Stop and inspect if the lid binds.
 
 ## 🛠️ 打印与装配 · Print & assemble
 
@@ -71,7 +89,7 @@ This version omits the keys and places the camera on the USB side per the Seeed 
 |---|---|
 | 🖨️ Bambu Studio | P2S · 0.4 mm · Bambu PLA Basic · 0.20 mm Standard |
 | 🎨 色号 / Color | Cyan · #12C9CA · 单色打印 / single filament |
-| 📐 外形 / Envelope | 27 × 30.6 × 11.8 mm · S3 Sense 29.3 × 30.6 × 13.6 mm |
+| 📐 外形 / Envelope | 27 × 30.6 × 11.8 mm · S3 Sense 29.3 × 30.6 × 15.2 mm |
 | ⚡ 排针 / Headers | 2 × 7 · 2.54 mm pitch · 15.24 mm row spacing · 18.8 × 3.5 mm slots |
 | 🔩 仅螺丝版 / M2 only | 4 × M2 × 6 mm · Ø2.3 mm through · Ø4.2 × 1.8 mm recess · Ø1.7 mm pilot |
 
@@ -104,5 +122,6 @@ blender -b -P render.py
 仅生成指定型号 / Build a single variant with `python build.py MG24-Sense` and `blender -b -P render.py -- MG24-Sense`.
 
 📚 [Seeed XIAO 系列 / Series](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/) · [硬件资料 / Hardware sources](SOURCES.md)
+
 
 

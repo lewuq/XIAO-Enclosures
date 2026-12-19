@@ -48,8 +48,8 @@ for loc,power in [((-30,-30,48),38000),((15,40,35),46000),((50,-15,16),13000)]:
 import sys
 names=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 def draw(name,bottom=False):
- top=13.6 if name.endswith('ESP32S3-Sense') else 11.8
- s.camera.data.ortho_scale=66 if top>12 else 60
+ top=15.2 if name.endswith('ESP32S3-Sense') else 11.8
+ s.camera.data.ortho_scale=69 if top>12 else 60
  objects=[]
  for part in sorted((Path('.cache')/name).glob('*.stl')):
     if part.stem not in ('Base','Cover'):continue
@@ -68,6 +68,6 @@ def draw(name,bottom=False):
  for o in objects:bpy.data.objects.remove(o,do_unlink=True)
 for name in names or sorted(p.name for root in ('models','pendants') for p in Path(root).iterdir()):
  draw(name)
- if name.endswith('MG24-Sense'):draw(name,True)
+ if name.endswith(('MG24-Sense','ESP32S3-Sense')):draw(name,True)
 
 

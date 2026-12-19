@@ -38,8 +38,8 @@ def obj(i,m,color):
 
 def shell(z,h,face):
     return block(0,0,z,27,30.6,h,4).faces(face).edges().chamfer(.8)
-def snaps(base,lid):
-    bore=pin(0,12.45,-1,1.8,17)
+def snaps(base,lid,hole_x=0):
+    bore=pin(hole_x,12.45,-1,1.8,17)
     base=base.cut(bore)
     lid=lid.cut(bore)
     for x in (-7,7):
@@ -58,7 +58,7 @@ def model(name):
     snap=name.startswith('Snap-')
     name=name.removeprefix('Snap-')
     keys,h,mic,pcb=boards[name]
-    top=13.6 if name=='ESP32S3-Sense' else 11.8
+    top=15.2 if name=='ESP32S3-Sense' else 11.8
     if name=='ESP32S3-Sense':keys=[];pcb=1.25
     roof=top-1.6
     base=shell(0,4.3,'<Z').cut(block(0,0,3.2,21.6,18.45,3,1.45))
@@ -66,10 +66,10 @@ def model(name):
     lid=shell(4.3,top-4.3,'>Z').cut(block(0,0,4,24,19.4,roof-4,1))
     if not keys:
         base=block(1.15,0,0,29.3,30.6,4.3,4).faces('<Z').edges().chamfer(.8).cut(block(0,0,3.2,21.6,18.45,3,1.45)).cut(block(0,0,1.3,18.6,14,4,1))
-        lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.15,0,4,26.3,19.4,roof-4,1))
+        lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.30,0,4,26.6,19.4,roof-4,1))
     for y in [-7.62,7.62]:
         base=base.cut(block(0,y,-1,18.8,3.5,7,.48))
-    if snap:base,lid=snaps(base,lid)
+    if snap:base,lid=snaps(base,lid,-2.2 if not keys else 0)
     else:
         for x in [-8.3,8.3]:
             for y in [-12.22,12.22]:
@@ -81,20 +81,29 @@ def model(name):
     # Stops above the ends of the header rows
     for x in (-9.65,9.65):
         for y in (-8.9,8.9):
-            if (keys and min(math.hypot(x-a,y-b) for a,b in keys)>3.25) or (not keys and x>0):
+            if (keys and min(math.hypot(x-a,y-b) for a,b in keys)>3.25) :
                 lid=lid.union(block(x,y,3.35+pcb,1.15,2.1,roof-3.15-pcb,.22))
     if mic:
         for j in range(-2,3):
             for i in range(-2,3):
-                x=mic[0]+1.94*(i+j/2)
+                x=mic[0]+1.94*(i+j/2)-(0 if keys else 1.3)
                 y=(.84 if name=="nRF54L15-Sense" else mic[1] if keys else 5.8)+1.68*j
                 if abs(i+j)>2 or abs(x)>10.7 or abs(y)>(8.35 if keys else 8.86) or any((math.hypot(x-a,y-b)<3.44 or (abs(y-b)<3.5 and abs(x-a)<11.7)) for a,b in keys) or (not keys and x>1.65):continue
                 lid=lid.cut(W('XY').polygon(6,1.58).extrude(3).rotate((0,0,0),(0,0,1),30).translate((x,y,roof-.3)))
-    if not keys:lid=lid.cut(block(6.95,.64,roof-.5,10.6,10.6,3,1.55))
+    if not keys:lid=lid.cut(block(6.95,.64,roof-.5,11.2,11.2,3,1.55))
+    camera=not keys
+    if camera:
+        keys=pair(8.9,9.08)
+        for side in (-1,1):
+            # Relief below the flexures with a printable 45 degree transition
+            section=[(9.3,9),(9.7,9),(11.7,11),(11.7,13.6),(9.3,13.6)]
+            relief=W('YZ').polyline([(side*u,v) for u,v in section]).close().extrude(11.85).translate((.15,0,0))
+            lid=lid.cut(relief)
+            lid=lid.union(block(5.8,side*9.32,4.62,1.4,1.6,4.3,.2))
     parts={'Base':base}
     # The open end at -L stays attached. Four 0.2 mm layers form the spring.
     for x,y in keys:
-        L=10
+        L=7.75 if camera else 10
         def place(tool):
             if x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
             return tool.translate((x,y,0))
@@ -108,7 +117,16 @@ def model(name):
         pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1,1.84)
         lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
-        lid=lid.union(pin(x,y,low,1.48 if name=='SAMD21' else .82,top-low-.65))
+        if camera:
+            # Offset around the camera flex cable. Tip faces the switch.
+            d=1 if y>0 else -1
+            stem=(W('XY').workplane(offset=5.36).center(x,d*5.93).circle(.65)
+                  .workplane(offset=.65).circle(.65)
+                  .workplane(offset=3.75).center(0,d*3.15).circle(.79)
+                  .workplane(offset=4.8).circle(.79).loft(ruled=True))
+            lid=lid.union(stem)
+        else:
+            lid=lid.union(pin(x,y,low,1.48 if name=='SAMD21' else .82,top-low-.65))
         lid=lid.cut(pin(x,y,top-.2,1.05,1).cut(pin(x,y,top-.3,.55,2)))
     parts['Cover']=lid
     return parts,top
@@ -159,6 +177,8 @@ def pack(folder,name,meshes):
 if __name__=='__main__':
     from multiprocessing import Pool
     with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+['Snap-'+n for n in boards])
+
+
 
 
 

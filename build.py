@@ -1,0 +1,131 @@
+import cadquery as cq
+import trimesh, math, os, zipfile, json, sys
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parent)
+W=cq.Workplane
+def pair(x,y):return [(x,y),(x,-y)]
+boards={}
+def add(name,keys,h=.53,mic=None,pcb=1.6):
+    boards[name]=(keys,h,None,pcb)
+    if mic:boards[name+'-Sense']=(keys,h,mic,pcb)
+add('SAMD21',[(6.72,5.59)],.65)
+add('RP2040',pair(-9.17,4.06),1.5)
+add('RP2350',[(-9.48,4.7),(-9.48,-4.78)])
+add('RA4M1',pair(-9.15,4.06),1.5)
+add('nRF52840',[(8.57,5.72)],.53,(-8.95,-4.57))
+for suffix in ('','-Sense'):boards['nRF52840'+suffix+'-Plus']=boards['nRF52840'+suffix]
+add('nRF54L15',pair(-5.38,4.56),1.5,(-5.38,-.16))
+add('nRF54LM20A',pair(9.29,6.7),.53,(-8.96,4.33))
+add('MG24',[(9.395,6.582)],.53,(-5.76,-5.174))
+add('ESP32C3',pair(-8.89,4.445),1.5)
+add('ESP32C5',pair(-9.01,4.24),1.5,pcb=1.21)
+add('ESP32C6',pair(9.46,6.58))
+add('ESP32S3',pair(8.89,5.842),.53,(-2.79,6.35))
+add('ESP32S3-Plus',pair(8.89,5.842))
+add('STM32C5',pair(9.29,6.7))
+add('CH32X035',[(-8.98,4.24),(-8.98,-3.88)],1.5)
+def block(x,y,z,w,d,h,r=0):
+    b=W('XY').box(w,d,h,centered=(True,True,False))
+    if r:b=b.edges('|Z').fillet(r)
+    return b.translate((x,y,z))
+def pin(x,y,z,r,h):
+    return W('XY').circle(r).extrude(h).translate((x,y,z))
+
+def obj(i,m,color):
+    v=''.join('<vertex x="%.7f" y="%.7f" z="%.7f"/>'%tuple(v) for v in m.vertices)
+    f=''.join('<triangle v1="%d" v2="%d" v3="%d"/>'%tuple(t) for t in m.faces)
+    return f'<object id="{i}" type="model" pid="1" pindex="{color}"><mesh><vertices>{v}</vertices><triangles>{f}</triangles></mesh></object>'
+
+def shell(z,h,face):
+    return block(0,0,z,27,30.6,h,4).faces(face).edges().chamfer(.8)
+def model(name):
+    keys,h,mic,pcb=boards[name]
+    top=13.6 if name=='ESP32S3-Sense' else 11.8
+    if name=='ESP32S3-Sense':keys=[];pcb=1.25
+    roof=top-1.6
+    base=shell(0,4.3,'<Z').cut(block(0,0,3.2,21.6,18.45,3,1.45))
+    base=base.cut(block(0,0,1.3,18.6,14,4,1))
+    lid=shell(4.3,top-4.3,'>Z').cut(block(0,0,4,24,19.4,roof-4,1))
+    if not keys:
+        base=block(1.15,0,0,29.3,30.6,4.3,4).faces('<Z').edges().chamfer(.8).cut(block(0,0,3.2,21.6,18.45,3,1.45)).cut(block(0,0,1.3,18.6,14,4,1))
+        lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.15,0,4,26.3,19.4,roof-4,1))
+    for y in [-7.62,7.62]:
+        base=base.cut(block(0,y,-1,18.8,3.5,7,.48))
+    for x in [-8.3,8.3]:
+        for y in [-12.22,12.22]:
+            base=base.cut(pin(x,y,-1,1.15,7)).cut(pin(x,y,-1,2.1,2.8))
+            lid=lid.cut(pin(x,y,4,.85,5.3))
+    port=block(12,0,3.28,11,12.4,5.62).edges('|X').fillet(1.25)
+    base=base.cut(port)
+    lid=lid.cut(port)
+    # Stops above the ends of the header rows
+    for x in (-9.65,9.65):
+        for y in (-8.9,8.9):
+            if (keys and min(math.hypot(x-a,y-b) for a,b in keys)>3.25) or (not keys and x>0):
+                lid=lid.union(block(x,y,3.35+pcb,1.15,2.1,roof-3.15-pcb,.22))
+    if mic:
+        for j in range(-2,3):
+            for i in range(-2,3):
+                x=mic[0]+1.94*(i+j/2)
+                y=(mic[1] if keys else 5.8)+1.68*j
+                if abs(i+j)>2 or abs(x)>10.7 or abs(y)>(8.35 if keys else 8.86) or any(math.hypot(x-a,y-b)<3.44 for a,b in keys) or (not keys and x>1.65):continue
+                lid=lid.cut(W('XY').polygon(6,1.58).extrude(3).rotate((0,0,0),(0,0,1),30).translate((x,y,roof-.3)))
+    if not keys:lid=lid.cut(block(6.95,.64,roof-.5,10.6,10.6,3,1.55))
+    parts={'Base':base}
+    for k,(x,y) in enumerate(keys):
+        lid=lid.cut(pin(x,y,roof-.5,1.85,4))
+        low=3.2+pcb+h+.18
+        cap=pin(x,y,roof-.48,1.53,2.48).faces('>Z').edges().chamfer(.18)
+        cap=cap.union(pin(x,y,roof-1.05,2.02,.9).faces('>Z').edges().chamfer(.4))
+        cap=cap.union(pin(x,y,low,1.52 if name=='SAMD21' else .82,roof-low-.8))
+        parts['Key'+str(k+1)]=cap
+    parts['Cover']=lid
+    return parts,top
+def export(name):
+    parts,top=model(name)
+    folder=Path('models')/name
+    folder.mkdir(exist_ok=True,parents=True)
+    tmp=Path('.cache')/name
+    tmp.mkdir(exist_ok=True,parents=True)
+    asm=cq.Assembly(name=name)
+    meshes=[]
+    for label,p in parts.items():
+        assert p.val().isValid() and len(p.solids().vals())==1,label
+        for prev in list(parts.values())[:len(meshes)]:
+            assert sum(s.Volume() for s in p.intersect(prev).solids().vals())<1e-6,label
+        asm.add(p,name=label,color=cq.Color(.07,.79,.79))
+        if label!='Base':p=p.rotate((0,0,0),(1,0,0),180).translate((0,0,top+(.4 if label.startswith('Key') else 0)))
+        file=str(tmp/(label+'.stl'))
+        cq.exporters.export(p,file,tolerance=.012,angularTolerance=.12)
+        m=trimesh.load(file)
+        assert m.is_volume and m.body_count==1 and abs(m.bounds[0,2])<.001,label
+        meshes.append(m)
+    asm.export(str(folder/(name+'.step')))
+    pack(folder,name,meshes)
+    print(name,'OK',flush=True)
+def pack(folder,name,meshes):
+
+
+    xml="""<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021"><metadata name="Application">BambuStudio-02.04.00.00</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><resources><basematerials id="1"><base name="Cyan" displaycolor="#12C9CA"/></basematerials>"""
+    items=cfg=''
+    for i,m in enumerate(meshes,2):
+        xml+=obj(i,m,0)
+        x,y=(108,128) if i==2 else (148,128) if i==len(meshes)+1 else (128,123+10*(i-3))
+        label='Base' if i==2 else 'Cover' if x==148 else 'Key'+str(i-2)
+        items+=f'<item objectid="{i}" transform="1 0 0 0 1 0 0 0 1 {x} {y} 0"/>'
+        cfg+=f'<object id="{i}"><metadata key="name" value="{label}"/><metadata key="extruder" value="1"/><part id="{i}" subtype="normal_part"><metadata key="name" value="{label}"/></part></object>'
+    xml+='</resources><build>'+items+'</build></model>'
+    profile=dict(printer_model='Bambu Lab P2S',printer_variant='0.4',printer_settings_id='Bambu Lab P2S 0.4 nozzle',nozzle_diameter=['0.4'],print_settings_id='0.20mm Standard @BBL P2S',layer_height='0.2',filament_settings_id=['Bambu PLA Basic @BBL P2S'],filament_type=['PLA'],filament_colour=['#12C9CA'],printable_area=['0x0','256x0','256x256','0x256'],printable_height='256')
+    with zipfile.ZipFile(folder/(name+'.3mf'),'w',zipfile.ZIP_DEFLATED) as z:
+        z.writestr('Metadata/project_settings.config',json.dumps(profile))
+        z.writestr('Metadata/model_settings.config','<config>'+cfg+'</config>')
+        z.writestr('3D/3dmodel.model',xml)
+        z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
+        z.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    scene=trimesh.load_scene(folder/(name+'.3mf'))
+    assert len(scene.geometry)==len(meshes) and all(m.is_volume for m in scene.geometry.values())
+if __name__=='__main__':
+    from multiprocessing import Pool
+    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards))
+
+

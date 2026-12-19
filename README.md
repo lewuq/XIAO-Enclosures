@@ -2,8 +2,8 @@
 
 # 🟢 XIAO · Cyan Enclosures
 
-**22 款青色外壳 · 双排针朝下 · USB-C 从侧面接入**  
-**22 cyan cases · Downward headers · Side USB-C**
+**22 款板型 × 2 种结构 · 双排针朝下 · USB-C 从侧面接入**  
+**22 boards × 2 designs · Downward headers · Side USB-C**
 
 ![P2S](https://img.shields.io/badge/Bambu_Lab-P2S-122833?style=for-the-badge&labelColor=008789)
 ![PLA](https://img.shields.io/badge/PLA-0.4_mm-122833?style=for-the-badge&labelColor=008789)
@@ -15,35 +15,48 @@
 
 </div>
 
+![MG24 Sense exploded comparison](exploded.png)
+
+**左 / Left** · M2 螺丝固定　 **右 / Right** · Snap 卡扣吊坠  
+板卡、排针与螺丝仅用于装配示意。Board, headers and screws are shown for reference only.
+
+## 🔩 M2 螺丝版　·　🧵 Snap 卡扣吊坠版
+
+<img src="pendants/Snap-MG24-Sense/preview.png" width="49%" alt="Snap case"><img src="pendants/Snap-MG24-Sense/bottom.png" width="49%" alt="Snap underside">
+
+两版外轮廓相同。每个 3MF 只含 **底座 + 上盖**。按键和内侧推柱连着上盖一次打印成型，U 形缝让弹片弯曲。按圆环处即可触发开关。S3 Sense 只留镜头窗和拾音孔。
+
+Both versions share the same outline. Each plate contains **one base and one lid**. The flexures and plungers print with the lid. Press the ring at the free end. S3 Sense has a camera window and mic grille with no keys.
+
 ## 🧭 选板与下载 · Pick your board
 
 点击型号预览外观。STEP 是装配状态，3MF 已分件摆盘。  
 Select a board for its render. STEP shows the assembly. The 3MF contains individual parts laid out for printing.
 
-| XIAO | 按键 / Keys | 顶面 / Top | 文件 / Files |
-|:--|:--:|:--|:--|
-| [CH32X035](models/CH32X035/preview.png) | 2 | 圆键 / Keys | [STEP](models/CH32X035/CH32X035.step) · [3MF](models/CH32X035/CH32X035.3mf) |
-| [ESP32C3](models/ESP32C3/preview.png) | 2 | 圆键 / Keys | [STEP](models/ESP32C3/ESP32C3.step) · [3MF](models/ESP32C3/ESP32C3.3mf) |
-| [ESP32C5](models/ESP32C5/preview.png) | 2 | 圆键 / Keys | [STEP](models/ESP32C5/ESP32C5.step) · [3MF](models/ESP32C5/ESP32C5.3mf) |
-| [ESP32C6](models/ESP32C6/preview.png) | 2 | 圆键 / Keys | [STEP](models/ESP32C6/ESP32C6.step) · [3MF](models/ESP32C6/ESP32C6.3mf) |
-| [ESP32S3](models/ESP32S3/preview.png) | 2 | 圆键 / Keys | [STEP](models/ESP32S3/ESP32S3.step) · [3MF](models/ESP32S3/ESP32S3.3mf) |
-| [ESP32S3-Plus](models/ESP32S3-Plus/preview.png) | 2 | 圆键 / Keys | [STEP](models/ESP32S3-Plus/ESP32S3-Plus.step) · [3MF](models/ESP32S3-Plus/ESP32S3-Plus.3mf) |
-| [ESP32S3-Sense](models/ESP32S3-Sense/preview.png) | 0 | 📷 + 🎙️ | [STEP](models/ESP32S3-Sense/ESP32S3-Sense.step) · [3MF](models/ESP32S3-Sense/ESP32S3-Sense.3mf) |
-| [MG24](models/MG24/preview.png) | 1 | 圆键 / Keys | [STEP](models/MG24/MG24.step) · [3MF](models/MG24/MG24.3mf) |
-| [MG24-Sense](models/MG24-Sense/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/MG24-Sense/MG24-Sense.step) · [3MF](models/MG24-Sense/MG24-Sense.3mf) |
-| [nRF52840](models/nRF52840/preview.png) | 1 | 圆键 / Keys | [STEP](models/nRF52840/nRF52840.step) · [3MF](models/nRF52840/nRF52840.3mf) |
-| [nRF52840-Plus](models/nRF52840-Plus/preview.png) | 1 | 圆键 / Keys | [STEP](models/nRF52840-Plus/nRF52840-Plus.step) · [3MF](models/nRF52840-Plus/nRF52840-Plus.3mf) |
-| [nRF52840-Sense](models/nRF52840-Sense/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF52840-Sense/nRF52840-Sense.step) · [3MF](models/nRF52840-Sense/nRF52840-Sense.3mf) |
-| [nRF52840-Sense-Plus](models/nRF52840-Sense-Plus/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF52840-Sense-Plus/nRF52840-Sense-Plus.step) · [3MF](models/nRF52840-Sense-Plus/nRF52840-Sense-Plus.3mf) |
-| [nRF54L15](models/nRF54L15/preview.png) | 2 | 圆键 / Keys | [STEP](models/nRF54L15/nRF54L15.step) · [3MF](models/nRF54L15/nRF54L15.3mf) |
-| [nRF54L15-Sense](models/nRF54L15-Sense/preview.png) | 2 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF54L15-Sense/nRF54L15-Sense.step) · [3MF](models/nRF54L15-Sense/nRF54L15-Sense.3mf) |
-| [nRF54LM20A](models/nRF54LM20A/preview.png) | 2 | 圆键 / Keys | [STEP](models/nRF54LM20A/nRF54LM20A.step) · [3MF](models/nRF54LM20A/nRF54LM20A.3mf) |
-| [nRF54LM20A-Sense](models/nRF54LM20A-Sense/preview.png) | 2 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF54LM20A-Sense/nRF54LM20A-Sense.step) · [3MF](models/nRF54LM20A-Sense/nRF54LM20A-Sense.3mf) |
-| [RA4M1](models/RA4M1/preview.png) | 2 | 圆键 / Keys | [STEP](models/RA4M1/RA4M1.step) · [3MF](models/RA4M1/RA4M1.3mf) |
-| [RP2040](models/RP2040/preview.png) | 2 | 圆键 / Keys | [STEP](models/RP2040/RP2040.step) · [3MF](models/RP2040/RP2040.3mf) |
-| [RP2350](models/RP2350/preview.png) | 2 | 圆键 / Keys | [STEP](models/RP2350/RP2350.step) · [3MF](models/RP2350/RP2350.3mf) |
-| [SAMD21](models/SAMD21/preview.png) | 1 | 圆键 / Keys | [STEP](models/SAMD21/SAMD21.step) · [3MF](models/SAMD21/SAMD21.3mf) |
-| [STM32C5](models/STM32C5/preview.png) | 2 | 圆键 / Keys | [STEP](models/STM32C5/STM32C5.step) · [3MF](models/STM32C5/STM32C5.3mf) |
+| XIAO | 按键 / Keys | 顶面 / Top | 🔩 M2 | 🧵 Snap |
+|:--|:--:|:--|:--|:--|
+| [CH32X035](models/CH32X035/preview.png) | 2 | 弹键 / Flex | [STEP](models/CH32X035/CH32X035.step) · [3MF](models/CH32X035/CH32X035.3mf) | [👁](pendants/Snap-CH32X035/preview.png) [STEP](pendants/Snap-CH32X035/Snap-CH32X035.step) · [3MF](pendants/Snap-CH32X035/Snap-CH32X035.3mf) |
+| [ESP32C3](models/ESP32C3/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32C3/ESP32C3.step) · [3MF](models/ESP32C3/ESP32C3.3mf) | [👁](pendants/Snap-ESP32C3/preview.png) [STEP](pendants/Snap-ESP32C3/Snap-ESP32C3.step) · [3MF](pendants/Snap-ESP32C3/Snap-ESP32C3.3mf) |
+| [ESP32C5](models/ESP32C5/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32C5/ESP32C5.step) · [3MF](models/ESP32C5/ESP32C5.3mf) | [👁](pendants/Snap-ESP32C5/preview.png) [STEP](pendants/Snap-ESP32C5/Snap-ESP32C5.step) · [3MF](pendants/Snap-ESP32C5/Snap-ESP32C5.3mf) |
+| [ESP32C6](models/ESP32C6/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32C6/ESP32C6.step) · [3MF](models/ESP32C6/ESP32C6.3mf) | [👁](pendants/Snap-ESP32C6/preview.png) [STEP](pendants/Snap-ESP32C6/Snap-ESP32C6.step) · [3MF](pendants/Snap-ESP32C6/Snap-ESP32C6.3mf) |
+| [ESP32S3](models/ESP32S3/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32S3/ESP32S3.step) · [3MF](models/ESP32S3/ESP32S3.3mf) | [👁](pendants/Snap-ESP32S3/preview.png) [STEP](pendants/Snap-ESP32S3/Snap-ESP32S3.step) · [3MF](pendants/Snap-ESP32S3/Snap-ESP32S3.3mf) |
+| [ESP32S3-Plus](models/ESP32S3-Plus/preview.png) | 2 | 弹键 / Flex | [STEP](models/ESP32S3-Plus/ESP32S3-Plus.step) · [3MF](models/ESP32S3-Plus/ESP32S3-Plus.3mf) | [👁](pendants/Snap-ESP32S3-Plus/preview.png) [STEP](pendants/Snap-ESP32S3-Plus/Snap-ESP32S3-Plus.step) · [3MF](pendants/Snap-ESP32S3-Plus/Snap-ESP32S3-Plus.3mf) |
+| [ESP32S3-Sense](models/ESP32S3-Sense/preview.png) | 0 | 📷 + 🎙️ | [STEP](models/ESP32S3-Sense/ESP32S3-Sense.step) · [3MF](models/ESP32S3-Sense/ESP32S3-Sense.3mf) | [👁](pendants/Snap-ESP32S3-Sense/preview.png) [STEP](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.step) · [3MF](pendants/Snap-ESP32S3-Sense/Snap-ESP32S3-Sense.3mf) |
+| [MG24](models/MG24/preview.png) | 1 | 弹键 / Flex | [STEP](models/MG24/MG24.step) · [3MF](models/MG24/MG24.3mf) | [👁](pendants/Snap-MG24/preview.png) [STEP](pendants/Snap-MG24/Snap-MG24.step) · [3MF](pendants/Snap-MG24/Snap-MG24.3mf) |
+| [MG24-Sense](models/MG24-Sense/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/MG24-Sense/MG24-Sense.step) · [3MF](models/MG24-Sense/MG24-Sense.3mf) | [👁](pendants/Snap-MG24-Sense/preview.png) [STEP](pendants/Snap-MG24-Sense/Snap-MG24-Sense.step) · [3MF](pendants/Snap-MG24-Sense/Snap-MG24-Sense.3mf) |
+| [nRF52840](models/nRF52840/preview.png) | 1 | 弹键 / Flex | [STEP](models/nRF52840/nRF52840.step) · [3MF](models/nRF52840/nRF52840.3mf) | [👁](pendants/Snap-nRF52840/preview.png) [STEP](pendants/Snap-nRF52840/Snap-nRF52840.step) · [3MF](pendants/Snap-nRF52840/Snap-nRF52840.3mf) |
+| [nRF52840-Plus](models/nRF52840-Plus/preview.png) | 1 | 弹键 / Flex | [STEP](models/nRF52840-Plus/nRF52840-Plus.step) · [3MF](models/nRF52840-Plus/nRF52840-Plus.3mf) | [👁](pendants/Snap-nRF52840-Plus/preview.png) [STEP](pendants/Snap-nRF52840-Plus/Snap-nRF52840-Plus.step) · [3MF](pendants/Snap-nRF52840-Plus/Snap-nRF52840-Plus.3mf) |
+| [nRF52840-Sense](models/nRF52840-Sense/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF52840-Sense/nRF52840-Sense.step) · [3MF](models/nRF52840-Sense/nRF52840-Sense.3mf) | [👁](pendants/Snap-nRF52840-Sense/preview.png) [STEP](pendants/Snap-nRF52840-Sense/Snap-nRF52840-Sense.step) · [3MF](pendants/Snap-nRF52840-Sense/Snap-nRF52840-Sense.3mf) |
+| [nRF52840-Sense-Plus](models/nRF52840-Sense-Plus/preview.png) | 1 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF52840-Sense-Plus/nRF52840-Sense-Plus.step) · [3MF](models/nRF52840-Sense-Plus/nRF52840-Sense-Plus.3mf) | [👁](pendants/Snap-nRF52840-Sense-Plus/preview.png) [STEP](pendants/Snap-nRF52840-Sense-Plus/Snap-nRF52840-Sense-Plus.step) · [3MF](pendants/Snap-nRF52840-Sense-Plus/Snap-nRF52840-Sense-Plus.3mf) |
+| [nRF54L15](models/nRF54L15/preview.png) | 2 | 弹键 / Flex | [STEP](models/nRF54L15/nRF54L15.step) · [3MF](models/nRF54L15/nRF54L15.3mf) | [👁](pendants/Snap-nRF54L15/preview.png) [STEP](pendants/Snap-nRF54L15/Snap-nRF54L15.step) · [3MF](pendants/Snap-nRF54L15/Snap-nRF54L15.3mf) |
+| [nRF54L15-Sense](models/nRF54L15-Sense/preview.png) | 2 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF54L15-Sense/nRF54L15-Sense.step) · [3MF](models/nRF54L15-Sense/nRF54L15-Sense.3mf) | [👁](pendants/Snap-nRF54L15-Sense/preview.png) [STEP](pendants/Snap-nRF54L15-Sense/Snap-nRF54L15-Sense.step) · [3MF](pendants/Snap-nRF54L15-Sense/Snap-nRF54L15-Sense.3mf) |
+| [nRF54LM20A](models/nRF54LM20A/preview.png) | 2 | 弹键 / Flex | [STEP](models/nRF54LM20A/nRF54LM20A.step) · [3MF](models/nRF54LM20A/nRF54LM20A.3mf) | [👁](pendants/Snap-nRF54LM20A/preview.png) [STEP](pendants/Snap-nRF54LM20A/Snap-nRF54LM20A.step) · [3MF](pendants/Snap-nRF54LM20A/Snap-nRF54LM20A.3mf) |
+| [nRF54LM20A-Sense](models/nRF54LM20A-Sense/preview.png) | 2 | 🎙️ 蜂窝 / Mic | [STEP](models/nRF54LM20A-Sense/nRF54LM20A-Sense.step) · [3MF](models/nRF54LM20A-Sense/nRF54LM20A-Sense.3mf) | [👁](pendants/Snap-nRF54LM20A-Sense/preview.png) [STEP](pendants/Snap-nRF54LM20A-Sense/Snap-nRF54LM20A-Sense.step) · [3MF](pendants/Snap-nRF54LM20A-Sense/Snap-nRF54LM20A-Sense.3mf) |
+| [RA4M1](models/RA4M1/preview.png) | 2 | 弹键 / Flex | [STEP](models/RA4M1/RA4M1.step) · [3MF](models/RA4M1/RA4M1.3mf) | [👁](pendants/Snap-RA4M1/preview.png) [STEP](pendants/Snap-RA4M1/Snap-RA4M1.step) · [3MF](pendants/Snap-RA4M1/Snap-RA4M1.3mf) |
+| [RP2040](models/RP2040/preview.png) | 2 | 弹键 / Flex | [STEP](models/RP2040/RP2040.step) · [3MF](models/RP2040/RP2040.3mf) | [👁](pendants/Snap-RP2040/preview.png) [STEP](pendants/Snap-RP2040/Snap-RP2040.step) · [3MF](pendants/Snap-RP2040/Snap-RP2040.3mf) |
+| [RP2350](models/RP2350/preview.png) | 2 | 弹键 / Flex | [STEP](models/RP2350/RP2350.step) · [3MF](models/RP2350/RP2350.3mf) | [👁](pendants/Snap-RP2350/preview.png) [STEP](pendants/Snap-RP2350/Snap-RP2350.step) · [3MF](pendants/Snap-RP2350/Snap-RP2350.3mf) |
+| [SAMD21](models/SAMD21/preview.png) | 1 | 弹键 / Flex | [STEP](models/SAMD21/SAMD21.step) · [3MF](models/SAMD21/SAMD21.3mf) | [👁](pendants/Snap-SAMD21/preview.png) [STEP](pendants/Snap-SAMD21/Snap-SAMD21.step) · [3MF](pendants/Snap-SAMD21/Snap-SAMD21.3mf) |
+| [STM32C5](models/STM32C5/preview.png) | 2 | 弹键 / Flex | [STEP](models/STM32C5/STM32C5.step) · [3MF](models/STM32C5/STM32C5.3mf) | [👁](pendants/Snap-STM32C5/preview.png) [STEP](pendants/Snap-STM32C5/Snap-STM32C5.step) · [3MF](pendants/Snap-STM32C5/Snap-STM32C5.3mf) |
 
 ## 📷 ESP32S3 Sense
 
@@ -58,23 +71,25 @@ This version omits the keys and places the camera on the USB side per the Seeed 
 |---|---|
 | 🖨️ Bambu Studio | P2S · 0.4 mm · Bambu PLA Basic · 0.20 mm Standard |
 | 🎨 色号 / Color | Cyan · #12C9CA · 单色打印 / single filament |
-| 📐 外形 / Envelope | 27 × 30.6 × 11.8 mm，键帽另高 0.4 mm / plus 0.4 mm keys · S3 Sense 29.3 × 30.6 × 13.6 mm |
+| 📐 外形 / Envelope | 27 × 30.6 × 11.8 mm · S3 Sense 29.3 × 30.6 × 13.6 mm |
 | ⚡ 排针 / Headers | 2 × 7 · 2.54 mm pitch · 15.24 mm row spacing · 18.8 × 3.5 mm slots |
-| 🔩 紧固 / Fasteners | 4 × M2 × 6 mm · Ø2.3 mm through · Ø4.2 × 1.8 mm recess · Ø1.7 mm pilot |
+| 🔩 仅螺丝版 / M2 only | 4 × M2 × 6 mm · Ø2.3 mm through · Ø4.2 × 1.8 mm recess · Ø1.7 mm pilot |
 
-1. **打印 / Print**　以项目方式打开 3MF，核对上表预设。底座朝下、盖面和键帽正面贴床。Open as a project and confirm the presets above. Print the base upright, lid and key faces on the bed.
+1. **打印 / Print**　以项目方式打开 3MF，核对上表预设。底座朝下、上盖外表面贴床。Open as a project and confirm the presets above. Print the base upright, lid exterior on the bed.
 2. **试装 / Dry fit**　排针从底座双槽穿出。检查塑料排针座宽度和针脚露出长度，再插入母座。Pass both rows through the base. Check the header spacers and exposed pin length against the mating socket.
-3. **装键 / Keys**　上盖倒放，从内部把键帽圆面放入孔中，细柱朝向开关。With the lid face down, insert each key from inside with its stem toward the switch.
-4. **合盖 / Close**　对齐 USB 后从底部交叉拧入低头塑料自攻螺丝。轻拧至合缝，检查按键能否回弹。Align USB, then tighten low-profile plastic tapping screws diagonally from below. Stop when the seam closes and check key travel.
+3. **检查按键 / Flexures**　清理 0.7 mm 的 U 形缝，保留根部连接。轻按圆环检查回弹。Clear any stringing in the 0.7 mm U-shaped gap. Keep the root attached. Check spring return with a light press.
+4. **选择对应的合盖方式 / Close your version**
+   - **🧵 Snap**　对齐 USB 和两半圆孔，均匀按压两侧至四个卡扣入位。检查侧窗内的倒钩，再将细绳穿过 Ø3.6 mm 通孔。拆卸前取下吊绳，逐个向内轻推侧窗中的倒钩。Align USB and the two circular holes. Press both sides evenly until all four hooks engage. Check the side windows, then thread the cord through the 3.6 mm bore. Remove the cord and depress the hooks through the windows to open.
+   - **🔩 M2**　对齐 USB 后从底部交叉拧入低头塑料自攻螺丝。轻拧至合缝，检查按键能否回弹。Align USB, then tighten low-profile plastic tapping screws diagonally from below. Stop when the seam closes and check key travel.
 
 > **SAMD21** 使用复位焊盘。键柱末端需另贴约 0.6 mm 厚的导电硅胶触点，确保松手时焊盘断开。  
 > The SAMD21 uses reset pads. Fit a conductive silicone contact about 0.6 mm thick to the key tip and verify the pads are open at rest.
 
 ## 🔬 验证范围 · Fit notes
 
-模型已检查实体有效性、零件间干涉和封闭网格。MG24 Sense 与 ESP32S3 Sense 另与参考板 STEP 做过干涉检查。尚未实物打印。请先试打一套，重点检查板厚、键程、USB 插头和镜头视场。Plus 版只引出标准两排针，nRF52840 Plus 的按键与麦克风沿用标准版坐标。需要外接天线时，合盖前确认走线空间。
+模型已检查实体有效性、零件间干涉和封闭网格。MG24 Sense 与 ESP32S3 Sense 另与参考板 STEP 做过干涉检查。尚未实物打印。卡扣松紧、PLA 弹片寿命及吊孔承载力需试打验证。请先试打一套，重点检查板厚、键程、USB 插头和镜头视场。Plus 版只引出标准两排针，nRF52840 Plus 的按键与麦克风沿用标准版坐标。需要外接天线时，合盖前确认走线空间。
 
-Solids, part clearances and watertight meshes were checked digitally. MG24 Sense and ESP32S3 Sense were also checked against a reference board STEP. No physical print has been tested. Check board thickness, key travel, plug clearance and camera field of view on a first print. Plus cases expose the two standard rows only. The nRF52840 Plus variants use the standard switch and mic coordinates. Check external antenna routing before closing.
+Solids, part clearances and watertight meshes were checked digitally. MG24 Sense and ESP32S3 Sense were also checked against a reference board STEP. Snap fit, PLA fatigue and cord retention still need physical testing. Check board thickness, key travel, plug clearance and camera field of view on a first print. Plus cases expose the two standard rows only. The nRF52840 Plus variants use the standard switch and mic coordinates. Check external antenna routing before closing.
 
 ## 🧩 源文件 · Rebuild
 
@@ -89,4 +104,5 @@ blender -b -P render.py
 仅生成指定型号 / Build a single variant with `python build.py MG24-Sense` and `blender -b -P render.py -- MG24-Sense`.
 
 📚 [Seeed XIAO 系列 / Series](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/) · [硬件资料 / Hardware sources](SOURCES.md)
+
 

@@ -38,7 +38,25 @@ def obj(i,m,color):
 
 def shell(z,h,face):
     return block(0,0,z,27,30.6,h,4).faces(face).edges().chamfer(.8)
+def snaps(base,lid):
+    bore=pin(0,12.45,-1,1.8,17)
+    base=base.cut(bore)
+    lid=lid.cut(bore)
+    for x in (-7,7):
+        for side in (-1,1):
+            profile=[(12.15,3.7),(13.35,3.7),(13.35,8.6),
+                     (13.95,9.2),(13.95,9.55),(13.23,10.65),(12.15,10.65)]
+            arm=(W('YZ').polyline([(side*y,z) for y,z in profile])
+                 .close().extrude(4).translate((x-2,0,0)))
+            base=base.union(arm)
+            lid=lid.cut(block(x,side*12.35,4,4.7,2.6,7,.25))
+            window=block(x,side*14.5,8.7,4.8,3.6,1.95).edges('|Y').fillet(.3)
+            lid=lid.cut(window)
+    return base,lid
+
 def model(name):
+    snap=name.startswith('Snap-')
+    name=name.removeprefix('Snap-')
     keys,h,mic,pcb=boards[name]
     top=13.6 if name=='ESP32S3-Sense' else 11.8
     if name=='ESP32S3-Sense':keys=[];pcb=1.25
@@ -51,10 +69,12 @@ def model(name):
         lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.15,0,4,26.3,19.4,roof-4,1))
     for y in [-7.62,7.62]:
         base=base.cut(block(0,y,-1,18.8,3.5,7,.48))
-    for x in [-8.3,8.3]:
-        for y in [-12.22,12.22]:
-            base=base.cut(pin(x,y,-1,1.15,7)).cut(pin(x,y,-1,2.1,2.8))
-            lid=lid.cut(pin(x,y,4,.85,5.3))
+    if snap:base,lid=snaps(base,lid)
+    else:
+        for x in [-8.3,8.3]:
+            for y in [-12.22,12.22]:
+                base=base.cut(pin(x,y,-1,1.15,7)).cut(pin(x,y,-1,2.1,2.8))
+                lid=lid.cut(pin(x,y,4,.85,5.3))
     port=block(12,0,3.28,11,12.4,5.62).edges('|X').fillet(1.25)
     base=base.cut(port)
     lid=lid.cut(port)
@@ -67,23 +87,34 @@ def model(name):
         for j in range(-2,3):
             for i in range(-2,3):
                 x=mic[0]+1.94*(i+j/2)
-                y=(mic[1] if keys else 5.8)+1.68*j
-                if abs(i+j)>2 or abs(x)>10.7 or abs(y)>(8.35 if keys else 8.86) or any(math.hypot(x-a,y-b)<3.44 for a,b in keys) or (not keys and x>1.65):continue
+                y=(.84 if name=="nRF54L15-Sense" else mic[1] if keys else 5.8)+1.68*j
+                if abs(i+j)>2 or abs(x)>10.7 or abs(y)>(8.35 if keys else 8.86) or any((math.hypot(x-a,y-b)<3.44 or (abs(y-b)<3.5 and abs(x-a)<11.7)) for a,b in keys) or (not keys and x>1.65):continue
                 lid=lid.cut(W('XY').polygon(6,1.58).extrude(3).rotate((0,0,0),(0,0,1),30).translate((x,y,roof-.3)))
     if not keys:lid=lid.cut(block(6.95,.64,roof-.5,10.6,10.6,3,1.55))
     parts={'Base':base}
-    for k,(x,y) in enumerate(keys):
-        lid=lid.cut(pin(x,y,roof-.5,1.85,4))
+    # The open end at -L stays attached. Four 0.2 mm layers form the spring.
+    for x,y in keys:
+        L=10
+        def place(tool):
+            if x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
+            return tool.translate((x,y,0))
+        slot=(W('XY').moveTo(-L,-2.25).lineTo(0,-2.25)
+              .threePointArc((2.25,0),(0,2.25)).lineTo(-L,2.25)
+              .threePointArc((-L-.35,1.9),(-L,1.55)).lineTo(0,1.55)
+              .threePointArc((1.55,0),(0,-1.55)).lineTo(-L,-1.55)
+              .threePointArc((-L-.35,-1.9),(-L,-2.25)).close()
+              .extrude(3).translate((0,0,roof-.5)))
+        lid=lid.cut(place(slot))
+        pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1,1.84)
+        lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
-        cap=pin(x,y,roof-.48,1.53,2.48).faces('>Z').edges().chamfer(.18)
-        cap=cap.union(pin(x,y,roof-1.05,2.02,.9).faces('>Z').edges().chamfer(.4))
-        cap=cap.union(pin(x,y,low,1.52 if name=='SAMD21' else .82,roof-low-.8))
-        parts['Key'+str(k+1)]=cap
+        lid=lid.union(pin(x,y,low,1.48 if name=='SAMD21' else .82,top-low-.65))
+        lid=lid.cut(pin(x,y,top-.2,1.05,1).cut(pin(x,y,top-.3,.55,2)))
     parts['Cover']=lid
     return parts,top
 def export(name):
     parts,top=model(name)
-    folder=Path('models')/name
+    folder=Path('pendants' if name.startswith('Snap-') else 'models')/name
     folder.mkdir(exist_ok=True,parents=True)
     tmp=Path('.cache')/name
     tmp.mkdir(exist_ok=True,parents=True)
@@ -94,13 +125,14 @@ def export(name):
         for prev in list(parts.values())[:len(meshes)]:
             assert sum(s.Volume() for s in p.intersect(prev).solids().vals())<1e-6,label
         asm.add(p,name=label,color=cq.Color(.07,.79,.79))
-        if label!='Base':p=p.rotate((0,0,0),(1,0,0),180).translate((0,0,top+(.4 if label.startswith('Key') else 0)))
+        if label!='Base':p=p.rotate((0,0,0),(1,0,0),180).translate((0,0,top))
         file=str(tmp/(label+'.stl'))
         cq.exporters.export(p,file,tolerance=.012,angularTolerance=.12)
         m=trimesh.load(file)
         assert m.is_volume and m.body_count==1 and abs(m.bounds[0,2])<.001,label
         meshes.append(m)
     asm.export(str(folder/(name+'.step')))
+    assert len(meshes)==2
     pack(folder,name,meshes)
     print(name,'OK',flush=True)
 def pack(folder,name,meshes):
@@ -110,8 +142,8 @@ def pack(folder,name,meshes):
     items=cfg=''
     for i,m in enumerate(meshes,2):
         xml+=obj(i,m,0)
-        x,y=(108,128) if i==2 else (148,128) if i==len(meshes)+1 else (128,123+10*(i-3))
-        label='Base' if i==2 else 'Cover' if x==148 else 'Key'+str(i-2)
+        x,y=(108,128) if i==2 else (148,128)
+        label='Base' if i==2 else 'Cover'
         items+=f'<item objectid="{i}" transform="1 0 0 0 1 0 0 0 1 {x} {y} 0"/>'
         cfg+=f'<object id="{i}"><metadata key="name" value="{label}"/><metadata key="extruder" value="1"/><part id="{i}" subtype="normal_part"><metadata key="name" value="{label}"/></part></object>'
     xml+='</resources><build>'+items+'</build></model>'
@@ -126,6 +158,7 @@ def pack(folder,name,meshes):
     assert len(scene.geometry)==len(meshes) and all(m.is_volume for m in scene.geometry.values())
 if __name__=='__main__':
     from multiprocessing import Pool
-    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards))
+    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+['Snap-'+n for n in boards])
+
 
 

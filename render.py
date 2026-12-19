@@ -12,7 +12,8 @@ try:
  for d in prefs.devices:d.use=(d.type=='OPTIX')
  if any(d.use for d in prefs.devices):s.cycles.device='GPU'
 except Exception:pass
-s.cycles.samples=12
+s.cycles.samples=5
+s.render.use_persistent_data=True
 s.cycles.use_denoising=True
 s.render.resolution_x=1100
 s.render.resolution_y=700
@@ -47,27 +48,26 @@ for loc,power in [((-30,-30,48),38000),((15,40,35),46000),((50,-15,16),13000)]:
 import sys
 names=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 def draw(name,bottom=False):
- top=13.6 if name=='ESP32S3-Sense' else 11.8
+ top=13.6 if name.endswith('ESP32S3-Sense') else 11.8
  s.camera.data.ortho_scale=66 if top>12 else 60
  objects=[]
  for part in sorted((Path('.cache')/name).glob('*.stl')):
-    if name=='ESP32S3-Sense' and part.stem.startswith('Key'):continue
+    if part.stem not in ('Base','Cover'):continue
     bpy.ops.wm.stl_import(filepath=str(part.resolve()))
     o=bpy.context.object
     objects.append(o)
     if (part.stem!='Base')!=bottom:
         o.rotation_euler.x=math.pi
-        o.location.z=top+(.4 if part.stem.startswith('Key') else 0)
-    elif bottom and part.stem.startswith('Key'):o.location.z=-.4
-    finish(o,(.005,.53,.56) if not part.stem.startswith('Key') else (.012,.26,.32))
+        o.location.z=top
+    finish(o,(.005,.53,.56))
     mod=o.modifiers.new('Edge highlights','BEVEL')
     mod.width=.065
     mod.segments=3
- s.render.filepath=os.path.abspath('models/'+name+('/bottom.png' if bottom else '/preview.png'))
+ s.render.filepath=os.path.abspath(('pendants/' if name.startswith('Snap-') else 'models/')+name+('/bottom.png' if bottom else '/preview.png'))
  bpy.ops.render.render(write_still=True)
  for o in objects:bpy.data.objects.remove(o,do_unlink=True)
-for name in names or sorted(p.name for p in Path('models').iterdir()):
+for name in names or sorted(p.name for root in ('models','pendants') for p in Path(root).iterdir()):
  draw(name)
- if name=='MG24-Sense':draw(name,True)
+ if name.endswith('MG24-Sense'):draw(name,True)
 
 

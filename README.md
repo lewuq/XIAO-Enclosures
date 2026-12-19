@@ -9,16 +9,33 @@
 ![PLA](https://img.shields.io/badge/PLA-0.4_mm-122833?style=for-the-badge&labelColor=008789)
 ![CAD](https://img.shields.io/badge/STEP-3MF-122833?style=for-the-badge&labelColor=008789)
 
-<img src="models/MG24-Sense/preview.png" width="49%" alt="MG24 Sense top"><img src="models/MG24-Sense/bottom.png" width="49%" alt="Header slots and M2 counterbores">
+![Shielded XIAO ESP32-S3 · M2 and Snap](shielded-s3.png)
 
-**MG24 Sense**　·　🎙️ 蜂窝拾音孔 / Mic grille　·　🔩 底部双槽与沉孔 / Bottom slots & counterbores
+**XIAO ESP32-S3** · 金属屏蔽罩 / RF shield · RESET + BOOT · USB-C
 
 </div>
 
-![MG24 Sense exploded comparison](exploded.png)
-
 **左 / Left** · M2 螺丝固定　 **右 / Right** · Snap 卡扣吊坠  
 板卡、排针与螺丝仅用于装配示意。Board, headers and screws are shown for reference only.
+
+<details>
+<summary>🔍 ESP32-S3 屏蔽罩特写 / Shield detail</summary>
+
+![Shield detail](shield-detail.png)
+
+以 S3 Sense 参考装配中的主板示意标准版，屏蔽罩文字及焊盘作了简化。  
+The standard board is illustrated using the main PCB from the S3 Sense reference assembly, with simplified markings and pads.
+
+</details>
+
+<details>
+<summary>🎙️ MG24 Sense · 装配与底槽 / Assembly and header slots</summary>
+
+![MG24 Sense exploded comparison](exploded.png)
+
+<img src="models/MG24-Sense/preview.png" width="49%" alt="MG24 Sense"><img src="models/MG24-Sense/bottom.png" width="49%" alt="Headers">
+
+</details>
 
 ## 🔩 M2 螺丝版　·　🧵 Snap 卡扣吊坠版
 

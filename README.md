@@ -95,7 +95,11 @@ All three cases are **15.2 mm** tall with an **11.2 × 11.2 mm** lens window. Th
 
 **Fitting the two buttons**
 
-The offset plungers operate BOOT and RESET with about 0.18 mm nominal switch clearance. The 1.6 mm roof clearance applies to the camera assembly only.
+![S3 Sense lid with wider button tips](s3-sense-buttons.png)
+
+**Replacement lid** · BOOT and RESET now use 3.3 × 1.48 mm flat tips in place of the original 1.3 mm round tips. If you already printed the 15.2 mm dual-button version, keep your base. Open the matching 3MF, remove **Base** from the plate and print only **Cover**. Check that each switch returns freely before fastening.
+
+The offset plungers operate BOOT and RESET with about 0.14 mm nominal switch clearance. The 1.6 mm roof clearance applies to the camera assembly only.
 
 1. Fit the lid to the board before attaching the base. Viewed from above with USB to the right, the lens center sits slightly above the centerline.
 2. Shift the lid about 1.3 mm toward the upper long edge and tilt that edge down about 13°. Guide that plunger past the ribbon edge, slide back to center and gradually level the lid while lowering it.

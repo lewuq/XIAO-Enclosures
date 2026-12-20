@@ -127,12 +127,14 @@ def model(name):
         lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
         if camera:
-            # Offset around the camera flex cable. Tip faces the switch.
+            # Broad contact shoe, biased toward USB to follow the bending tongue.
+            # Keep the short dimension narrow for insertion past the camera flex.
             d=1 if y>0 else -1
-            stem=(W('XY').workplane(offset=5.36).center(x,d*5.93).circle(.65)
-                  .workplane(offset=.65).circle(.65)
-                  .workplane(offset=3.75).center(0,d*3.15).circle(.79)
-                  .workplane(offset=4.8).circle(.79).loft(ruled=True))
+            stem=(W('XY').workplane(offset=5.32).center(9.18,d*6.06).rect(3.3,1.48)
+                  .workplane(offset=.42).rect(3.3,1.48)
+                  .workplane(offset=4.08).center(-.31,d*3.02).rect(2.86,1.92)
+                  .workplane(offset=1.15).center(-.22,0).rect(2.5,2.26)
+                  .workplane(offset=3.59).rect(2.5,2.26).loft(ruled=True))
             lid=lid.union(stem)
         else:
             lid=lid.union(pin(x,y,low,1.48 if name=='SAMD21' else .82,top-low-.65))
@@ -186,9 +188,3 @@ def pack(folder,name,meshes):
 if __name__=='__main__':
     from multiprocessing import Pool
     with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+[prefix+n for prefix in ('Snap-','Closed-') for n in boards])
-
-
-
-
-
-

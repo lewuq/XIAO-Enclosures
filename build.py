@@ -42,32 +42,34 @@ def snaps(base,lid,hole_x=0):
     bore=pin(hole_x,12.45,-1,1.8,17)
     base=base.cut(bore)
     lid=lid.cut(bore)
+    rise=1.2 if hole_x else 0
     for x in (-7,7):
         for side in (-1,1):
-            profile=[(12.15,3.7),(13.35,3.7),(13.35,8.6),
-                     (13.95,9.2),(13.95,9.55),(13.23,10.65),(12.15,10.65)]
-            arm=(W('YZ').polyline([(side*y,z) for y,z in profile])
+            profile=[(12.15,3.7),(13.35,3.7),(13.35,7.4),
+                     (13.95,8.0),(13.95,8.35),(13.23,9.45),(12.15,9.45)]
+            arm=(W('YZ').polyline([(side*y,z+rise if z>4 else z) for y,z in profile])
                  .close().extrude(4).translate((x-2,0,0)))
             base=base.union(arm)
-            lid=lid.cut(block(x,side*12.35,4,4.7,2.6,7,.25))
-            window=block(x,side*14.5,8.7,4.8,3.6,1.95).edges('|Y').fillet(.3)
+            lid=lid.cut(block(x,side*12.35,4,4.7,2.6,5.8+rise,.25))
+            window=block(x,side*14.5,7.5+rise+(0 if rise else .1),4.8,3.6,1.95).edges('|Y').fillet(.3)
             lid=lid.cut(window)
     return base,lid
 
 def model(name):
-    snap=name.startswith('Snap-')
-    name=name.removeprefix('Snap-')
+    closed=name.startswith('Closed-')
+    snap=closed or name.startswith('Snap-')
+    name=name.removeprefix('Snap-').removeprefix('Closed-')
     keys,h,mic,pcb=boards[name]
-    top=15.2 if name=='ESP32S3-Sense' else 11.8
+    top=15.2 if name=='ESP32S3-Sense' else 10.6
     if name=='ESP32S3-Sense':keys=[];pcb=1.25
     roof=top-1.6
-    base=shell(0,4.3,'<Z').cut(block(0,0,3.2,21.6,18.45,3,1.45))
+    base=shell(0,4.3,'<Z').cut(block(0,0,3.2,21.26,18.08,3,1.3))
     base=base.cut(block(0,0,1.3,18.6,14,4,1))
     lid=shell(4.3,top-4.3,'>Z').cut(block(0,0,4,24,19.4,roof-4,1))
     if not keys:
         base=block(1.15,0,0,29.3,30.6,4.3,4).faces('<Z').edges().chamfer(.8).cut(block(0,0,3.2,21.6,18.45,3,1.45)).cut(block(0,0,1.3,18.6,14,4,1))
         lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.30,0,4,26.6,19.4,roof-4,1))
-    for y in [-7.62,7.62]:
+    for y in ([] if closed else [-7.62,7.62]):
         base=base.cut(block(0,y,-1,18.8,3.5,7,.48))
     if snap:base,lid=snaps(base,lid,-2.2 if not keys else 0)
     else:
@@ -75,14 +77,18 @@ def model(name):
             for y in [-12.22,12.22]:
                 base=base.cut(pin(x,y,-1,1.15,7)).cut(pin(x,y,-1,2.1,2.8))
                 lid=lid.cut(pin(x,y,4,.85,5.3))
-    port=block(12,0,3.28,11,12.4,5.62).edges('|X').fillet(1.25)
+    # Limit vertical play above USB while leaving the plug entry clear.
+    usb_top=8.9 if not keys else (7.78 if name.startswith('ESP32S3') else 8.24)
+    if keys:
+        lid=lid.union(block(11.45,0,usb_top,2.9,4.8,roof-usb_top+.15,.32))
+    port=block(12,0,3.28,11,12.4,usb_top-3.28).edges('|X').fillet(1.25)
     base=base.cut(port)
     lid=lid.cut(port)
     # Stops above the ends of the header rows
     for x in (-9.65,9.65):
         for y in (-8.9,8.9):
             if (keys and min(math.hypot(x-a,y-b) for a,b in keys)>3.25) :
-                lid=lid.union(block(x,y,3.35+pcb,1.15,2.1,roof-3.15-pcb,.22))
+                lid=lid.union(block(x,y,3.25+pcb,1.15,2.1,roof-3.05-pcb,.22))
     if mic:
         for j in range(-2,3):
             for i in range(-2,3):
@@ -96,7 +102,7 @@ def model(name):
         keys=pair(8.9,9.08)
         for side in (-1,1):
             # Relief below the flexures with a printable 45 degree transition
-            section=[(9.3,9),(9.7,9),(11.7,11),(11.7,13.6),(9.3,13.6)]
+            section=[(9.3,9),(9.7,9),(11.7,11),(11.7,roof),(9.3,roof)]
             relief=W('YZ').polyline([(side*u,v) for u,v in section]).close().extrude(11.85).translate((.15,0,0))
             lid=lid.cut(relief)
             lid=lid.union(block(5.8,side*9.32,4.62,1.4,1.6,4.3,.2))
@@ -132,7 +138,7 @@ def model(name):
     return parts,top
 def export(name):
     parts,top=model(name)
-    folder=Path('pendants' if name.startswith('Snap-') else 'models')/name
+    folder=Path('closed' if name.startswith('Closed-') else 'pendants' if name.startswith('Snap-') else 'models')/name
     folder.mkdir(exist_ok=True,parents=True)
     tmp=Path('.cache')/name
     tmp.mkdir(exist_ok=True,parents=True)
@@ -176,7 +182,7 @@ def pack(folder,name,meshes):
     assert len(scene.geometry)==len(meshes) and all(m.is_volume for m in scene.geometry.values())
 if __name__=='__main__':
     from multiprocessing import Pool
-    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+['Snap-'+n for n in boards])
+    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+[prefix+n for prefix in ('Snap-','Closed-') for n in boards])
 
 
 

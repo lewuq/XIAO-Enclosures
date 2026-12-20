@@ -69,6 +69,9 @@ def model(name):
     if not keys:
         base=block(1.15,0,0,29.3,30.6,4.3,4).faces('<Z').edges().chamfer(.8).cut(block(0,0,3.2,21.6,18.45,3,1.45)).cut(block(0,0,1.3,18.6,14,4,1))
         lid=block(1.15,0,4.3,29.3,30.6,top-4.3,4).faces('>Z').edges().chamfer(.8).cut(block(1.30,0,4,26.6,19.4,roof-4,1))
+    if name.startswith('nRF54LM20A'):
+        # Extra castellated pads project past the nominal PCB in the STEP.
+        base=base.cut(block(0,0,3.2,16.7,19.02,2,.16)).cut(block(10.5,0,3.2,2.4,10.8,2,.2))
     for y in ([] if closed else [-7.62,7.62]):
         base=base.cut(block(0,y,-1,18.8,3.5,7,.48))
     if snap:base,lid=snaps(base,lid,-2.2 if not keys else 0)
@@ -183,6 +186,7 @@ def pack(folder,name,meshes):
 if __name__=='__main__':
     from multiprocessing import Pool
     with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+[prefix+n for prefix in ('Snap-','Closed-') for n in boards])
+
 
 
 

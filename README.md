@@ -114,9 +114,9 @@ The offset plungers operate BOOT and RESET with about 0.18 mm nominal switch cle
 
 ## 📏 减少晃动 / Board retention
 
-除带摄像头的 ESP32S3 Sense 外，上盖降低 1.2 mm。板槽为 21.26 × 18.08 mm，板边限位按标称板厚预留 0.05 mm。USB 上方增加限位台，标准 ESP32S3 与 Plus 的限位面距壳底 7.78 mm，其他非相机款为 8.24 mm。USB-C 插座的实际高度随板型与批次而异，首次合盖请检查按键回弹与插头插入深度。如果合盖需要硬压，请先检查插座和板边是否受力。
+除带摄像头的 ESP32S3 Sense 外，上盖降低 1.2 mm。板槽为 21.26 × 18.08 mm，板边限位按标称板厚预留 0.05 mm。USB 上方增加限位台，标准 ESP32S3 与 Plus 的限位面距壳底 7.78 mm，其他非相机款为 8.24 mm。nRF54LM20A 系列在板槽两侧和 USB 焊脚处做了局部避让。USB-C 插座的实际高度随板型与批次而异，首次合盖请检查按键回弹与插头插入深度。如果合盖需要硬压，请先检查插座和板边是否受力。
 
-Except for ESP32S3 Sense, lids are 1.2 mm lower. The PCB pocket measures 21.26 × 18.08 mm. Edge stops allow 0.05 mm above nominal PCB thickness. A stop above USB sits 7.78 mm from the outside bottom on ESP32S3 and Plus, or 8.24 mm on other non-camera boards. Check key return and cable insertion on the first print. If the lid resists closing, check the connector and PCB edges before applying pressure.
+Except for ESP32S3 Sense, lids are 1.2 mm lower. The PCB pocket measures 21.26 × 18.08 mm. Edge stops allow 0.05 mm above nominal PCB thickness. A stop above USB sits 7.78 mm from the outside bottom on ESP32S3 and Plus, or 8.24 mm on other non-camera boards. The nRF54LM20A variants include local relief for edge pads and USB anchor pads. Check key return and cable insertion on the first print. If the lid resists closing, check the connector and PCB edges before applying pressure.
 
 ## 🛠️ 打印与装配 · Print & assemble
 
@@ -157,6 +157,7 @@ blender -b -P render.py
 仅生成指定型号 / Build a single variant with `python build.py MG24-Sense` and `blender -b -P render.py -- MG24-Sense`.
 
 📚 [Seeed XIAO 系列 / Series](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/) · [硬件资料 / Hardware sources](SOURCES.md)
+
 
 
 

@@ -66,8 +66,8 @@ def model(name):
             raise ValueError('Camera board obscures shield')
         # USB is +X. Keep 0.8 mm or more between cutouts and button slots.
         edge=keys[0][0]
-        left=max(-7.55,edge+3.1) if edge<0 else -7.55
-        right=min(4.35,edge-3.1) if edge>0 else 4.35
+        left=max(-7.55,edge+3.5) if edge<0 else -7.55
+        right=min(4.35,edge-3.5) if edge>0 else 4.35
         if mic and (left-1.1 < mic[0] < right+1.1 or abs(mic[0]-edge)<3.1):mic=None
     top=15.2 if name=='ESP32S3-Sense' else 10.6
     if name=='ESP32S3-Sense':keys=[];pcb=1.25
@@ -134,14 +134,15 @@ def model(name):
             if window:tool=tool.rotate((0,0,0),(0,0,1),-90 if y>0 else 90)
             elif x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
             return tool.translate((x,y,0))
-        # Window keys have separate outboard roots. Flare each root from
-        # 3.1 to 3.9 mm and round the slot ends to reduce stress concentration.
-        flare=.4 if window else 0
-        slot=(W('XY').moveTo(-L,-2.25-flare).lineTo(0,-2.25)
-              .threePointArc((2.25,0),(0,2.25)).lineTo(-L,2.25+flare)
-              .threePointArc((-L-.35,1.9+flare),(-L,1.55+flare)).lineTo(0,1.55)
-              .threePointArc((1.55,0),(0,-1.55)).lineTo(-L,-1.55-flare)
-              .threePointArc((-L-.35,-1.9-flare),(-L,-2.25-flare)).close()
+        # Parallel walls, concentric nose and round reliefs at the root.
+        inner=1.95 if window else 1.55
+        outer=inner+.70
+        mid=inner+.35
+        slot=(W('XY').moveTo(-L,-outer).lineTo(0,-outer)
+              .threePointArc((outer,0),(0,outer)).lineTo(-L,outer)
+              .threePointArc((-L-.35,mid),(-L,inner)).lineTo(0,inner)
+              .threePointArc((inner,0),(0,-inner)).lineTo(-L,-inner)
+              .threePointArc((-L-.35,-mid),(-L,-outer)).close()
               .extrude(3).translate((0,0,roof-.5)))
         lid=lid.cut(place(slot))
         if window:

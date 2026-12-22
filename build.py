@@ -128,20 +128,28 @@ def model(name):
     for x,y in keys:
         target_y=y
         if window:
-            y=math.copysign(max(6.12,abs(y)),y)
-        L=abs(y)-1.12 if window else 7.75 if camera else 10
+            y=math.copysign(min(5.85,max(4.6,abs(y))),y)
+        L=11.35-abs(y) if window else 7.75 if camera else 10
         def place(tool):
-            if window:tool=tool.rotate((0,0,0),(0,0,1),90 if y>0 else -90)
+            if window:tool=tool.rotate((0,0,0),(0,0,1),-90 if y>0 else 90)
             elif x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
             return tool.translate((x,y,0))
-        slot=(W('XY').moveTo(-L,-2.25).lineTo(0,-2.25)
-              .threePointArc((2.25,0),(0,2.25)).lineTo(-L,2.25)
-              .threePointArc((-L-.35,1.9),(-L,1.55)).lineTo(0,1.55)
-              .threePointArc((1.55,0),(0,-1.55)).lineTo(-L,-1.55)
-              .threePointArc((-L-.35,-1.9),(-L,-2.25)).close()
+        # Window keys have separate outboard roots. Flare each root from
+        # 3.1 to 3.9 mm and round the slot ends to reduce stress concentration.
+        flare=.4 if window else 0
+        slot=(W('XY').moveTo(-L,-2.25-flare).lineTo(0,-2.25)
+              .threePointArc((2.25,0),(0,2.25)).lineTo(-L,2.25+flare)
+              .threePointArc((-L-.35,1.9+flare),(-L,1.55+flare)).lineTo(0,1.55)
+              .threePointArc((1.55,0),(0,-1.55)).lineTo(-L,-1.55-flare)
+              .threePointArc((-L-.35,-1.9-flare),(-L,-2.25-flare)).close()
               .extrude(3).translate((0,0,roof-.5)))
         lid=lid.cut(place(slot))
-        pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1.2 if window else 1,1.84)
+        if window:
+            # Relieve the side wall under the moving beam, leaving four layers
+            # above it and ending before the clip at |Y| = 12.15.
+            pocket=block(-L/2+.55,0,roof-.45,L+2.2,4.46,1.25,.35)
+        else:
+            pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1,1.84)
         lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
         if window:

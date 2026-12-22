@@ -44,7 +44,7 @@ The standard board is illustrated using the main PCB from the S3 Sense reference
 
 **[ESP32S3 STEP](windows/Window-ESP32S3/Window-ESP32S3.step) · [ESP32S3 3MF](windows/Window-ESP32S3/Window-ESP32S3.3mf) · [All 21 Window cases](windows/)**
 
-The open lid exposes the board underneath. With USB at the top, the integrated buttons run left to right. Reuse the matching **Closed** base with its four clips and lanyard hole. The render uses simplified shield lettering. Check your board revision for a labeled shield before printing.
+The open lid exposes the board underneath. With USB at the top, the left button flexes from the left edge and the right one from the right edge. Press the circular marks. Each spring has its own 3.9 mm wide, 0.8 mm thick root. If you have the original Window case, reprint only the lid. Reuse the matching **Closed** base with its four clips and lanyard hole. The render uses simplified shield lettering. Check your board revision for a labeled shield before printing.
 
 The camera board covers the ESP32S3 Sense shield, so that model retains its three original designs. Window lids omit the separate grille on MG24 Sense and nRF54L15 Sense to clear the opening or button roots. Microphone performance is untested.
 

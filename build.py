@@ -126,9 +126,8 @@ def model(name):
     parts={'Base':base}
     # The open end at -L stays attached. Four 0.2 mm layers form the spring.
     for x,y in keys:
-        target_y=y
-        if window:
-            y=math.copysign(min(5.85,max(4.6,abs(y))),y)
+        # Keep button ring, vertical plunger and PCB switch coaxial.
+        # Only the camera assembly needs offset plungers.
         L=11.35-abs(y) if window else 7.75 if camera else 10
         def place(tool):
             if window:tool=tool.rotate((0,0,0),(0,0,1),-90 if y>0 else 90)
@@ -154,11 +153,8 @@ def model(name):
         lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
         if window:
-            # Place the stem over the switch while keeping the flexure transverse.
             r=1.45 if name=='SAMD21' else .87
-            stem=(W('XY').workplane(offset=low).center(x,target_y).circle(r)
-                  .workplane(offset=top-.48-low).center(0,y-target_y).circle(r).loft(ruled=True))
-            lid=lid.union(stem)
+            lid=lid.union(pin(x,y,low,r,top-.48-low))
         elif camera:
             # Broad contact shoe, biased toward USB to follow the bending tongue.
             # Keep the short dimension narrow for insertion past the camera flex.

@@ -56,10 +56,19 @@ def snaps(base,lid,hole_x=0):
     return base,lid
 
 def model(name):
-    closed=name.startswith('Closed-')
+    window=name.startswith('Window-')
+    closed=window or name.startswith('Closed-')
     snap=closed or name.startswith('Snap-')
-    name=name.removeprefix('Snap-').removeprefix('Closed-')
+    name=name.removeprefix('Window-').removeprefix('Snap-').removeprefix('Closed-')
     keys,h,mic,pcb=boards[name]
+    if window:
+        if name=='ESP32S3-Sense':
+            raise ValueError('Camera board obscures shield')
+        # USB is +X. Keep 0.8 mm or more between cutouts and button slots.
+        edge=keys[0][0]
+        left=max(-7.55,edge+3.1) if edge<0 else -7.55
+        right=min(4.35,edge-3.1) if edge>0 else 4.35
+        if mic and (left-1.1 < mic[0] < right+1.1 or abs(mic[0]-edge)<3.1):mic=None
     top=15.2 if name=='ESP32S3-Sense' else 10.6
     if name=='ESP32S3-Sense':keys=[];pcb=1.25
     roof=top-1.6
@@ -83,20 +92,25 @@ def model(name):
     # Limit vertical play above USB while leaving the plug entry clear.
     usb_top=8.9 if not keys else (7.78 if name.startswith('ESP32S3') else 8.24)
     if keys:
-        lid=lid.union(block(11.45,0,usb_top,2.9,4.8,roof-usb_top+.15,.32))
+        lid=lid.union(block(11.45,0,usb_top,2.9,1.0 if window else 4.8,roof-usb_top+.15,.32))
     port=block(12,0,3.28,11,12.4,usb_top-3.28).edges('|X').fillet(1.25)
     base=base.cut(port)
     lid=lid.cut(port)
     # Stops above the ends of the header rows
     for x in (-9.65,9.65):
         for y in (-8.9,8.9):
+            if window and any(abs(x-a)<3.05 and y*b>0 for a,b in keys):continue
             if (keys and min(math.hypot(x-a,y-b) for a,b in keys)>3.25) :
                 lid=lid.union(block(x,y,3.25+pcb,1.15,2.1,roof-3.05-pcb,.22))
+    if window:
+        opening=block((left+right)/2,0,roof-.5,right-left,13.8,3,1.15)
+        lid=lid.cut(opening)
     if mic:
         for j in range(-2,3):
             for i in range(-2,3):
                 x=mic[0]+1.94*(i+j/2)-(0 if keys else 1.3)
                 y=(.84 if name=="nRF54L15-Sense" else mic[1] if keys else 5.8)+1.68*j
+                if window and left-1.45<x<right+1.45:continue
                 if abs(i+j)>2 or abs(x)>10.7 or abs(y)>(8.35 if keys else 8.86) or any((math.hypot(x-a,y-b)<3.44 or (abs(y-b)<3.5 and abs(x-a)<11.7)) for a,b in keys) or (not keys and x>1.65):continue
                 lid=lid.cut(W('XY').polygon(6,1.58).extrude(3).rotate((0,0,0),(0,0,1),30).translate((x,y,roof-.3)))
     if not keys:lid=lid.cut(block(6.95,.64,roof-.5,11.2,11.2,3,1.55))
@@ -112,9 +126,13 @@ def model(name):
     parts={'Base':base}
     # The open end at -L stays attached. Four 0.2 mm layers form the spring.
     for x,y in keys:
-        L=7.75 if camera else 10
+        target_y=y
+        if window:
+            y=math.copysign(max(6.12,abs(y)),y)
+        L=abs(y)-1.12 if window else 7.75 if camera else 10
         def place(tool):
-            if x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
+            if window:tool=tool.rotate((0,0,0),(0,0,1),90 if y>0 else -90)
+            elif x<0:tool=tool.rotate((0,0,0),(0,0,1),180)
             return tool.translate((x,y,0))
         slot=(W('XY').moveTo(-L,-2.25).lineTo(0,-2.25)
               .threePointArc((2.25,0),(0,2.25)).lineTo(-L,2.25)
@@ -123,10 +141,16 @@ def model(name):
               .threePointArc((-L-.35,-1.9),(-L,-2.25)).close()
               .extrude(3).translate((0,0,roof-.5)))
         lid=lid.cut(place(slot))
-        pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1,1.84)
+        pocket=block(-L/2,0,roof-.2,L+3.7,3.7,1.2 if window else 1,1.84)
         lid=lid.cut(place(pocket))
         low=3.2+pcb+h+.18
-        if camera:
+        if window:
+            # Place the stem over the switch while keeping the flexure transverse.
+            r=1.45 if name=='SAMD21' else .87
+            stem=(W('XY').workplane(offset=low).center(x,target_y).circle(r)
+                  .workplane(offset=top-.48-low).center(0,y-target_y).circle(r).loft(ruled=True))
+            lid=lid.union(stem)
+        elif camera:
             # Broad contact shoe, biased toward USB to follow the bending tongue.
             # Keep the short dimension narrow for insertion past the camera flex.
             d=1 if y>0 else -1
@@ -143,7 +167,7 @@ def model(name):
     return parts,top
 def export(name):
     parts,top=model(name)
-    folder=Path('closed' if name.startswith('Closed-') else 'pendants' if name.startswith('Snap-') else 'models')/name
+    folder=Path('windows' if name.startswith('Window-') else 'closed' if name.startswith('Closed-') else 'pendants' if name.startswith('Snap-') else 'models')/name
     folder.mkdir(exist_ok=True,parents=True)
     tmp=Path('.cache')/name
     tmp.mkdir(exist_ok=True,parents=True)
@@ -187,4 +211,4 @@ def pack(folder,name,meshes):
     assert len(scene.geometry)==len(meshes) and all(m.is_volume for m in scene.geometry.values())
 if __name__=='__main__':
     from multiprocessing import Pool
-    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+[prefix+n for prefix in ('Snap-','Closed-') for n in boards])
+    with Pool(4) as pool:pool.map(export,sys.argv[1:] or list(boards)+[prefix+n for prefix in ('Snap-','Closed-') for n in boards]+['Window-'+n for n in boards if n!='ESP32S3-Sense'])

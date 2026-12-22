@@ -51,6 +51,8 @@ names=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 def draw(name,bottom=False):
  top=15.2 if name.endswith('ESP32S3-Sense') else 10.6
  s.camera.data.ortho_scale=69 if top>12 else 60
+ s.camera.location=(-14,-5,62) if name.startswith('Window-') else (32,-46,69)
+ aim(s.camera)
  objects=[]
  for part in sorted((Path('.cache')/name).glob('*.stl')):
     if part.stem not in ('Base','Cover'):continue
@@ -64,10 +66,10 @@ def draw(name,bottom=False):
     mod=o.modifiers.new('Edge highlights','BEVEL')
     mod.width=.065
     mod.segments=3
- s.render.filepath=os.path.abspath(('closed/' if name.startswith('Closed-') else 'pendants/' if name.startswith('Snap-') else 'models/')+name+('/bottom.png' if bottom else '/preview.png'))
+ s.render.filepath=os.path.abspath(('windows/' if name.startswith('Window-') else 'closed/' if name.startswith('Closed-') else 'pendants/' if name.startswith('Snap-') else 'models/')+name+('/bottom.png' if bottom else '/preview.png'))
  bpy.ops.render.render(write_still=True)
  for o in objects:bpy.data.objects.remove(o,do_unlink=True)
-for name in names or sorted(p.name for root in ('models','pendants','closed') for p in Path(root).iterdir()):
+for name in names or sorted(p.name for root in ('models','pendants','closed','windows') for p in Path(root).iterdir()):
  draw(name)
  if name.endswith(('MG24-Sense','ESP32S3-Sense')):draw(name,True)
 
